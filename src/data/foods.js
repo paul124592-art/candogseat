@@ -24,6 +24,7 @@ export const FOODS = [
   // ---- Fruits ----
   {
     id: 'apples',
+    slug: 'apples',
     name: 'Apples',
     category: 'Fruits',
     verdict: 'safe',
@@ -34,6 +35,7 @@ export const FOODS = [
   },
   {
     id: 'bananas',
+    slug: 'bananas',
     name: 'Bananas',
     category: 'Fruits',
     verdict: 'safe',
@@ -44,6 +46,7 @@ export const FOODS = [
   },
   {
     id: 'blueberries',
+    slug: 'blueberries',
     name: 'Blueberries',
     category: 'Fruits',
     verdict: 'safe',
@@ -54,6 +57,7 @@ export const FOODS = [
   },
   {
     id: 'strawberries',
+    slug: 'strawberries',
     name: 'Strawberries',
     category: 'Fruits',
     verdict: 'safe',
@@ -64,6 +68,7 @@ export const FOODS = [
   },
   {
     id: 'raspberries',
+    slug: 'raspberries',
     name: 'Raspberries',
     category: 'Fruits',
     verdict: 'safe',
@@ -74,6 +79,7 @@ export const FOODS = [
   },
   {
     id: 'blackberries',
+    slug: 'blackberries',
     name: 'Blackberries',
     category: 'Fruits',
     verdict: 'safe',
@@ -84,6 +90,7 @@ export const FOODS = [
   },
   {
     id: 'watermelon',
+    slug: 'watermelon',
     name: 'Watermelon',
     category: 'Fruits',
     verdict: 'safe',
@@ -94,6 +101,7 @@ export const FOODS = [
   },
   {
     id: 'cantaloupe',
+    slug: 'cantaloupe',
     name: 'Cantaloupe',
     category: 'Fruits',
     verdict: 'safe',
@@ -104,6 +112,7 @@ export const FOODS = [
   },
   {
     id: 'mango',
+    slug: 'mango',
     name: 'Mango',
     category: 'Fruits',
     verdict: 'safe',
@@ -114,6 +123,7 @@ export const FOODS = [
   },
   {
     id: 'pineapple',
+    slug: 'pineapple',
     name: 'Pineapple',
     category: 'Fruits',
     verdict: 'safe',
@@ -124,6 +134,7 @@ export const FOODS = [
   },
   {
     id: 'peaches',
+    slug: 'peaches',
     name: 'Peaches',
     category: 'Fruits',
     verdict: 'safe',
@@ -134,6 +145,7 @@ export const FOODS = [
   },
   {
     id: 'pears',
+    slug: 'pears',
     name: 'Pears',
     category: 'Fruits',
     verdict: 'safe',
@@ -144,6 +156,7 @@ export const FOODS = [
   },
   {
     id: 'oranges',
+    slug: 'oranges',
     name: 'Oranges',
     category: 'Fruits',
     verdict: 'safe',
@@ -154,6 +167,7 @@ export const FOODS = [
   },
   {
     id: 'kiwi',
+    slug: 'kiwi',
     name: 'Kiwi',
     category: 'Fruits',
     verdict: 'safe',
@@ -164,6 +178,7 @@ export const FOODS = [
   },
   {
     id: 'papaya',
+    slug: 'papaya',
     name: 'Papaya',
     category: 'Fruits',
     verdict: 'safe',
@@ -174,6 +189,7 @@ export const FOODS = [
   },
   {
     id: 'cranberries',
+    slug: 'cranberries',
     name: 'Cranberries',
     category: 'Fruits',
     verdict: 'safe',
@@ -184,6 +200,7 @@ export const FOODS = [
   },
   {
     id: 'grapes',
+    slug: 'grapes',
     name: 'Grapes',
     category: 'Fruits',
     verdict: 'toxic',
@@ -194,6 +211,7 @@ export const FOODS = [
   },
   {
     id: 'raisins',
+    slug: 'raisins',
     name: 'Raisins',
     category: 'Fruits',
     verdict: 'toxic',
@@ -204,6 +222,7 @@ export const FOODS = [
   },
   {
     id: 'cherries',
+    slug: 'cherries',
     name: 'Cherries',
     category: 'Fruits',
     verdict: 'toxic',
@@ -214,6 +233,7 @@ export const FOODS = [
   },
   {
     id: 'avocado',
+    slug: 'avocado',
     name: 'Avocado',
     category: 'Fruits',
     verdict: 'toxic',
@@ -224,6 +244,7 @@ export const FOODS = [
   },
   {
     id: 'plums',
+    slug: 'plums',
     name: 'Plums',
     category: 'Fruits',
     verdict: 'caution',
@@ -234,6 +255,7 @@ export const FOODS = [
   },
   {
     id: 'lemons',
+    slug: 'lemons',
     name: 'Lemons',
     category: 'Fruits',
     verdict: 'caution',
@@ -244,6 +266,7 @@ export const FOODS = [
   },
   {
     id: 'limes',
+    slug: 'limes',
     name: 'Limes',
     category: 'Fruits',
     verdict: 'caution',
@@ -254,6 +277,7 @@ export const FOODS = [
   },
   {
     id: 'grapefruit',
+    slug: 'grapefruit',
     name: 'Grapefruit',
     category: 'Fruits',
     verdict: 'caution',
@@ -264,6 +288,7 @@ export const FOODS = [
   },
   {
     id: 'starfruit',
+    slug: 'starfruit',
     name: 'Starfruit',
     category: 'Fruits',
     verdict: 'toxic',
@@ -275,6 +300,7 @@ export const FOODS = [
   // ---- Vegetables ----
   {
     id: 'carrots',
+    slug: 'carrots',
     name: 'Carrots',
     category: 'Vegetables',
     verdict: 'safe',
@@ -285,6 +311,7 @@ export const FOODS = [
   },
   {
     id: 'green-beans',
+    slug: 'green-beans',
     name: 'Green Beans',
     category: 'Vegetables',
     verdict: 'safe',
@@ -295,6 +322,7 @@ export const FOODS = [
   },
   {
     id: 'peas',
+    slug: 'peas',
     name: 'Peas',
     category: 'Vegetables',
     verdict: 'safe',
@@ -305,6 +333,7 @@ export const FOODS = [
   },
   {
     id: 'broccoli',
+    slug: 'broccoli',
     name: 'Broccoli',
     category: 'Vegetables',
     verdict: 'safe',
@@ -315,6 +344,7 @@ export const FOODS = [
   },
   {
     id: 'cauliflower',
+    slug: 'cauliflower',
     name: 'Cauliflower',
     category: 'Vegetables',
     verdict: 'safe',
@@ -325,6 +355,7 @@ export const FOODS = [
   },
   {
     id: 'celery',
+    slug: 'celery',
     name: 'Celery',
     category: 'Vegetables',
     verdict: 'safe',
@@ -335,6 +366,7 @@ export const FOODS = [
   },
   {
     id: 'cucumber',
+    slug: 'cucumber',
     name: 'Cucumber',
     category: 'Vegetables',
     verdict: 'safe',
@@ -345,6 +377,7 @@ export const FOODS = [
   },
   {
     id: 'zucchini',
+    slug: 'zucchini',
     name: 'Zucchini',
     category: 'Vegetables',
     verdict: 'safe',
@@ -355,6 +388,7 @@ export const FOODS = [
   },
   {
     id: 'sweet-potato',
+    slug: 'sweet-potato',
     name: 'Sweet Potato',
     category: 'Vegetables',
     verdict: 'safe',
@@ -365,6 +399,7 @@ export const FOODS = [
   },
   {
     id: 'pumpkin',
+    slug: 'pumpkin',
     name: 'Pumpkin',
     category: 'Vegetables',
     verdict: 'safe',
@@ -375,6 +410,7 @@ export const FOODS = [
   },
   {
     id: 'spinach',
+    slug: 'spinach',
     name: 'Spinach',
     category: 'Vegetables',
     verdict: 'safe',
@@ -385,6 +421,7 @@ export const FOODS = [
   },
   {
     id: 'lettuce',
+    slug: 'lettuce',
     name: 'Lettuce',
     category: 'Vegetables',
     verdict: 'safe',
@@ -395,6 +432,7 @@ export const FOODS = [
   },
   {
     id: 'kale',
+    slug: 'kale',
     name: 'Kale',
     category: 'Vegetables',
     verdict: 'safe',
@@ -405,6 +443,7 @@ export const FOODS = [
   },
   {
     id: 'cabbage',
+    slug: 'cabbage',
     name: 'Cabbage',
     category: 'Vegetables',
     verdict: 'safe',
@@ -415,6 +454,7 @@ export const FOODS = [
   },
   {
     id: 'corn',
+    slug: 'corn',
     name: 'Corn',
     category: 'Vegetables',
     verdict: 'safe',
@@ -425,6 +465,7 @@ export const FOODS = [
   },
   {
     id: 'corn-on-the-cob',
+    slug: 'corn-on-the-cob',
     name: 'Corn on the Cob',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -435,6 +476,7 @@ export const FOODS = [
   },
   {
     id: 'potatoes',
+    slug: 'potatoes',
     name: 'Potatoes',
     category: 'Vegetables',
     verdict: 'caution',
@@ -445,6 +487,7 @@ export const FOODS = [
   },
   {
     id: 'tomatoes',
+    slug: 'tomatoes',
     name: 'Tomatoes',
     category: 'Vegetables',
     verdict: 'caution',
@@ -455,6 +498,7 @@ export const FOODS = [
   },
   {
     id: 'mushrooms',
+    slug: 'mushrooms',
     name: 'Mushrooms',
     category: 'Vegetables',
     verdict: 'caution',
@@ -465,6 +509,7 @@ export const FOODS = [
   },
   {
     id: 'asparagus',
+    slug: 'asparagus',
     name: 'Asparagus',
     category: 'Vegetables',
     verdict: 'caution',
@@ -475,6 +520,7 @@ export const FOODS = [
   },
   {
     id: 'onions',
+    slug: 'onions',
     name: 'Onions',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -485,6 +531,7 @@ export const FOODS = [
   },
   {
     id: 'garlic',
+    slug: 'garlic',
     name: 'Garlic',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -495,6 +542,7 @@ export const FOODS = [
   },
   {
     id: 'leeks',
+    slug: 'leeks',
     name: 'Leeks',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -505,6 +553,7 @@ export const FOODS = [
   },
   {
     id: 'chives',
+    slug: 'chives',
     name: 'Chives',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -515,6 +564,7 @@ export const FOODS = [
   },
   {
     id: 'shallots',
+    slug: 'shallots',
     name: 'Shallots',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -525,6 +575,7 @@ export const FOODS = [
   },
   {
     id: 'scallions',
+    slug: 'scallions',
     name: 'Scallions',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -535,6 +586,7 @@ export const FOODS = [
   },
   {
     id: 'rhubarb',
+    slug: 'rhubarb',
     name: 'Rhubarb',
     category: 'Vegetables',
     verdict: 'toxic',
@@ -545,6 +597,7 @@ export const FOODS = [
   },
   {
     id: 'eggplant',
+    slug: 'eggplant',
     name: 'Eggplant',
     category: 'Vegetables',
     verdict: 'caution',
@@ -556,6 +609,7 @@ export const FOODS = [
   // ---- Meat & Fish ----
   {
     id: 'chicken',
+    slug: 'chicken',
     name: 'Chicken',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -566,6 +620,7 @@ export const FOODS = [
   },
   {
     id: 'turkey',
+    slug: 'turkey',
     name: 'Turkey',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -576,6 +631,7 @@ export const FOODS = [
   },
   {
     id: 'beef',
+    slug: 'beef',
     name: 'Beef',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -586,6 +642,7 @@ export const FOODS = [
   },
   {
     id: 'pork',
+    slug: 'pork',
     name: 'Pork',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -596,6 +653,7 @@ export const FOODS = [
   },
   {
     id: 'lamb',
+    slug: 'lamb',
     name: 'Lamb',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -606,6 +664,7 @@ export const FOODS = [
   },
   {
     id: 'salmon',
+    slug: 'salmon',
     name: 'Salmon',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -616,6 +675,7 @@ export const FOODS = [
   },
   {
     id: 'sardines',
+    slug: 'sardines',
     name: 'Sardines',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -626,6 +686,7 @@ export const FOODS = [
   },
   {
     id: 'shrimp',
+    slug: 'shrimp',
     name: 'Shrimp',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -636,6 +697,7 @@ export const FOODS = [
   },
   {
     id: 'tuna',
+    slug: 'tuna',
     name: 'Tuna',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -646,6 +708,7 @@ export const FOODS = [
   },
   {
     id: 'eggs',
+    slug: 'eggs',
     name: 'Eggs',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -656,6 +719,7 @@ export const FOODS = [
   },
   {
     id: 'liver',
+    slug: 'liver',
     name: 'Liver',
     category: 'Meat & Fish',
     verdict: 'safe',
@@ -666,6 +730,7 @@ export const FOODS = [
   },
   {
     id: 'ham',
+    slug: 'ham',
     name: 'Ham',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -676,6 +741,7 @@ export const FOODS = [
   },
   {
     id: 'bacon',
+    slug: 'bacon',
     name: 'Bacon',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -686,6 +752,7 @@ export const FOODS = [
   },
   {
     id: 'sausages',
+    slug: 'sausages',
     name: 'Sausages',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -696,6 +763,7 @@ export const FOODS = [
   },
   {
     id: 'hot-dogs',
+    slug: 'hot-dogs',
     name: 'Hot Dogs',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -706,6 +774,7 @@ export const FOODS = [
   },
   {
     id: 'raw-meat',
+    slug: 'raw-meat',
     name: 'Raw Meat',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -716,6 +785,7 @@ export const FOODS = [
   },
   {
     id: 'raw-eggs',
+    slug: 'raw-eggs',
     name: 'Raw Eggs',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -726,6 +796,7 @@ export const FOODS = [
   },
   {
     id: 'cooked-bones',
+    slug: 'cooked-bones',
     name: 'Cooked Bones',
     category: 'Meat & Fish',
     verdict: 'toxic',
@@ -736,6 +807,7 @@ export const FOODS = [
   },
   {
     id: 'fatty-scraps',
+    slug: 'fatty-scraps',
     name: 'Fatty Scraps',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -746,6 +818,7 @@ export const FOODS = [
   },
   {
     id: 'turkey-skin',
+    slug: 'turkey-skin',
     name: 'Turkey Skin',
     category: 'Meat & Fish',
     verdict: 'caution',
@@ -757,6 +830,7 @@ export const FOODS = [
   // ---- Dairy ----
   {
     id: 'plain-yogurt',
+    slug: 'plain-yogurt',
     name: 'Plain Yogurt',
     category: 'Dairy',
     verdict: 'safe',
@@ -767,6 +841,7 @@ export const FOODS = [
   },
   {
     id: 'cottage-cheese',
+    slug: 'cottage-cheese',
     name: 'Cottage Cheese',
     category: 'Dairy',
     verdict: 'safe',
@@ -777,6 +852,7 @@ export const FOODS = [
   },
   {
     id: 'milk',
+    slug: 'milk',
     name: 'Milk',
     category: 'Dairy',
     verdict: 'caution',
@@ -787,6 +863,7 @@ export const FOODS = [
   },
   {
     id: 'cheese',
+    slug: 'cheese',
     name: 'Cheese',
     category: 'Dairy',
     verdict: 'caution',
@@ -797,6 +874,7 @@ export const FOODS = [
   },
   {
     id: 'flavored-yogurt',
+    slug: 'flavored-yogurt',
     name: 'Flavored Yogurt',
     category: 'Dairy',
     verdict: 'caution',
@@ -807,6 +885,7 @@ export const FOODS = [
   },
   {
     id: 'ice-cream',
+    slug: 'ice-cream',
     name: 'Ice Cream',
     category: 'Dairy',
     verdict: 'caution',
@@ -817,6 +896,7 @@ export const FOODS = [
   },
   {
     id: 'butter',
+    slug: 'butter',
     name: 'Butter',
     category: 'Dairy',
     verdict: 'caution',
@@ -827,6 +907,7 @@ export const FOODS = [
   },
   {
     id: 'cream-cheese',
+    slug: 'cream-cheese',
     name: 'Cream Cheese',
     category: 'Dairy',
     verdict: 'caution',
@@ -837,6 +918,7 @@ export const FOODS = [
   },
   {
     id: 'whipped-cream',
+    slug: 'whipped-cream',
     name: 'Whipped Cream',
     category: 'Dairy',
     verdict: 'caution',
@@ -848,6 +930,7 @@ export const FOODS = [
   // ---- Grains ----
   {
     id: 'bread',
+    slug: 'bread',
     name: 'Bread',
     category: 'Grains',
     verdict: 'safe',
@@ -858,6 +941,7 @@ export const FOODS = [
   },
   {
     id: 'rice',
+    slug: 'rice',
     name: 'Rice',
     category: 'Grains',
     verdict: 'safe',
@@ -868,6 +952,7 @@ export const FOODS = [
   },
   {
     id: 'oats',
+    slug: 'oats',
     name: 'Oats',
     category: 'Grains',
     verdict: 'safe',
@@ -878,6 +963,7 @@ export const FOODS = [
   },
   {
     id: 'pasta',
+    slug: 'pasta',
     name: 'Pasta',
     category: 'Grains',
     verdict: 'safe',
@@ -888,6 +974,7 @@ export const FOODS = [
   },
   {
     id: 'quinoa',
+    slug: 'quinoa',
     name: 'Quinoa',
     category: 'Grains',
     verdict: 'safe',
@@ -898,6 +985,7 @@ export const FOODS = [
   },
   {
     id: 'popcorn',
+    slug: 'popcorn',
     name: 'Popcorn',
     category: 'Grains',
     verdict: 'safe',
@@ -908,6 +996,7 @@ export const FOODS = [
   },
   {
     id: 'tortillas',
+    slug: 'tortillas',
     name: 'Tortillas',
     category: 'Grains',
     verdict: 'safe',
@@ -918,6 +1007,7 @@ export const FOODS = [
   },
   {
     id: 'cereal',
+    slug: 'cereal',
     name: 'Cereal',
     category: 'Grains',
     verdict: 'caution',
@@ -928,6 +1018,7 @@ export const FOODS = [
   },
   {
     id: 'crackers',
+    slug: 'crackers',
     name: 'Crackers',
     category: 'Grains',
     verdict: 'caution',
@@ -938,6 +1029,7 @@ export const FOODS = [
   },
   {
     id: 'pretzels',
+    slug: 'pretzels',
     name: 'Pretzels',
     category: 'Grains',
     verdict: 'caution',
@@ -948,6 +1040,7 @@ export const FOODS = [
   },
   {
     id: 'raw-yeast-dough',
+    slug: 'raw-yeast-dough',
     name: 'Raw Yeast Dough',
     category: 'Grains',
     verdict: 'toxic',
@@ -959,6 +1052,7 @@ export const FOODS = [
   // ---- Sweets ----
   {
     id: 'chocolate',
+    slug: 'chocolate',
     name: 'Chocolate',
     category: 'Sweets',
     verdict: 'toxic',
@@ -969,6 +1063,7 @@ export const FOODS = [
   },
   {
     id: 'cocoa-powder',
+    slug: 'cocoa-powder',
     name: 'Cocoa Powder',
     category: 'Sweets',
     verdict: 'toxic',
@@ -979,6 +1074,7 @@ export const FOODS = [
   },
   {
     id: 'white-chocolate',
+    slug: 'white-chocolate',
     name: 'White Chocolate',
     category: 'Sweets',
     verdict: 'caution',
@@ -989,6 +1085,7 @@ export const FOODS = [
   },
   {
     id: 'xylitol',
+    slug: 'xylitol',
     name: 'Xylitol',
     category: 'Sweets',
     verdict: 'toxic',
@@ -999,6 +1096,7 @@ export const FOODS = [
   },
   {
     id: 'sugar-free-gum',
+    slug: 'sugar-free-gum-and-candy',
     name: 'Sugar-Free Gum & Candy',
     category: 'Sweets',
     verdict: 'toxic',
@@ -1009,6 +1107,7 @@ export const FOODS = [
   },
   {
     id: 'brownies',
+    slug: 'brownies',
     name: 'Brownies',
     category: 'Sweets',
     verdict: 'toxic',
@@ -1019,6 +1118,7 @@ export const FOODS = [
   },
   {
     id: 'honey',
+    slug: 'honey',
     name: 'Honey',
     category: 'Sweets',
     verdict: 'safe',
@@ -1029,6 +1129,7 @@ export const FOODS = [
   },
   {
     id: 'maple-syrup',
+    slug: 'maple-syrup',
     name: 'Maple Syrup',
     category: 'Sweets',
     verdict: 'caution',
@@ -1039,6 +1140,7 @@ export const FOODS = [
   },
   {
     id: 'jam-jelly',
+    slug: 'jam-and-jelly',
     name: 'Jam & Jelly',
     category: 'Sweets',
     verdict: 'caution',
@@ -1049,6 +1151,7 @@ export const FOODS = [
   },
   {
     id: 'cookies',
+    slug: 'cookies',
     name: 'Cookies',
     category: 'Sweets',
     verdict: 'caution',
@@ -1059,6 +1162,7 @@ export const FOODS = [
   },
   {
     id: 'cake',
+    slug: 'cake',
     name: 'Cake',
     category: 'Sweets',
     verdict: 'caution',
@@ -1069,6 +1173,7 @@ export const FOODS = [
   },
   {
     id: 'donuts',
+    slug: 'donuts',
     name: 'Donuts',
     category: 'Sweets',
     verdict: 'caution',
@@ -1080,6 +1185,7 @@ export const FOODS = [
   // ---- Nuts & Seeds ----
   {
     id: 'peanut-butter',
+    slug: 'peanut-butter',
     name: 'Peanut Butter',
     category: 'Nuts & Seeds',
     verdict: 'safe',
@@ -1090,6 +1196,7 @@ export const FOODS = [
   },
   {
     id: 'peanuts',
+    slug: 'peanuts',
     name: 'Peanuts',
     category: 'Nuts & Seeds',
     verdict: 'safe',
@@ -1100,6 +1207,7 @@ export const FOODS = [
   },
   {
     id: 'macadamia-nuts',
+    slug: 'macadamia-nuts',
     name: 'Macadamia Nuts',
     category: 'Nuts & Seeds',
     verdict: 'toxic',
@@ -1110,6 +1218,7 @@ export const FOODS = [
   },
   {
     id: 'almonds',
+    slug: 'almonds',
     name: 'Almonds',
     category: 'Nuts & Seeds',
     verdict: 'caution',
@@ -1120,6 +1229,7 @@ export const FOODS = [
   },
   {
     id: 'cashews',
+    slug: 'cashews',
     name: 'Cashews',
     category: 'Nuts & Seeds',
     verdict: 'caution',
@@ -1130,6 +1240,7 @@ export const FOODS = [
   },
   {
     id: 'walnuts',
+    slug: 'walnuts',
     name: 'Walnuts',
     category: 'Nuts & Seeds',
     verdict: 'caution',
@@ -1140,6 +1251,7 @@ export const FOODS = [
   },
   {
     id: 'pecans',
+    slug: 'pecans',
     name: 'Pecans',
     category: 'Nuts & Seeds',
     verdict: 'caution',
@@ -1150,6 +1262,7 @@ export const FOODS = [
   },
   {
     id: 'pistachios',
+    slug: 'pistachios',
     name: 'Pistachios',
     category: 'Nuts & Seeds',
     verdict: 'caution',
@@ -1160,6 +1273,7 @@ export const FOODS = [
   },
   {
     id: 'hazelnuts',
+    slug: 'hazelnuts',
     name: 'Hazelnuts',
     category: 'Nuts & Seeds',
     verdict: 'caution',
@@ -1170,6 +1284,7 @@ export const FOODS = [
   },
   {
     id: 'brazil-nuts',
+    slug: 'brazil-nuts',
     name: 'Brazil Nuts',
     category: 'Nuts & Seeds',
     verdict: 'caution',
@@ -1180,6 +1295,7 @@ export const FOODS = [
   },
   {
     id: 'sunflower-seeds',
+    slug: 'sunflower-seeds',
     name: 'Sunflower Seeds',
     category: 'Nuts & Seeds',
     verdict: 'safe',
@@ -1190,6 +1306,7 @@ export const FOODS = [
   },
   {
     id: 'pumpkin-seeds',
+    slug: 'pumpkin-seeds',
     name: 'Pumpkin Seeds',
     category: 'Nuts & Seeds',
     verdict: 'safe',
@@ -1201,6 +1318,7 @@ export const FOODS = [
   // ---- Other ----
   {
     id: 'coffee',
+    slug: 'coffee',
     name: 'Coffee',
     category: 'Other',
     verdict: 'toxic',
@@ -1211,6 +1329,7 @@ export const FOODS = [
   },
   {
     id: 'tea',
+    slug: 'tea',
     name: 'Tea',
     category: 'Other',
     verdict: 'toxic',
@@ -1221,6 +1340,7 @@ export const FOODS = [
   },
   {
     id: 'alcohol',
+    slug: 'alcohol',
     name: 'Alcohol',
     category: 'Other',
     verdict: 'toxic',
@@ -1231,6 +1351,7 @@ export const FOODS = [
   },
   {
     id: 'salt',
+    slug: 'salt',
     name: 'Salt',
     category: 'Other',
     verdict: 'toxic',
@@ -1241,6 +1362,7 @@ export const FOODS = [
   },
   {
     id: 'soy-sauce',
+    slug: 'soy-sauce',
     name: 'Soy Sauce',
     category: 'Other',
     verdict: 'caution',
@@ -1251,6 +1373,7 @@ export const FOODS = [
   },
   {
     id: 'cinnamon',
+    slug: 'cinnamon',
     name: 'Cinnamon',
     category: 'Other',
     verdict: 'safe',
@@ -1261,6 +1384,7 @@ export const FOODS = [
   },
   {
     id: 'nutmeg',
+    slug: 'nutmeg',
     name: 'Nutmeg',
     category: 'Other',
     verdict: 'toxic',
@@ -1271,6 +1395,7 @@ export const FOODS = [
   },
   {
     id: 'coconut',
+    slug: 'coconut',
     name: 'Coconut',
     category: 'Other',
     verdict: 'safe',
@@ -1281,6 +1406,7 @@ export const FOODS = [
   },
   {
     id: 'olives',
+    slug: 'olives',
     name: 'Olives',
     category: 'Other',
     verdict: 'caution',
@@ -1291,6 +1417,7 @@ export const FOODS = [
   },
   {
     id: 'edamame',
+    slug: 'edamame',
     name: 'Edamame',
     category: 'Other',
     verdict: 'safe',
@@ -1301,6 +1428,7 @@ export const FOODS = [
   },
   {
     id: 'tofu',
+    slug: 'tofu',
     name: 'Tofu',
     category: 'Other',
     verdict: 'safe',
@@ -1311,6 +1439,7 @@ export const FOODS = [
   },
   {
     id: 'lentils',
+    slug: 'lentils',
     name: 'Lentils',
     category: 'Other',
     verdict: 'safe',
@@ -1321,6 +1450,7 @@ export const FOODS = [
   },
   {
     id: 'chickpeas',
+    slug: 'chickpeas',
     name: 'Chickpeas',
     category: 'Other',
     verdict: 'safe',
@@ -1331,6 +1461,7 @@ export const FOODS = [
   },
   {
     id: 'beans',
+    slug: 'beans',
     name: 'Beans',
     category: 'Other',
     verdict: 'safe',
@@ -1341,6 +1472,7 @@ export const FOODS = [
   },
   {
     id: 'pizza',
+    slug: 'pizza',
     name: 'Pizza',
     category: 'Other',
     verdict: 'caution',
@@ -1351,6 +1483,7 @@ export const FOODS = [
   },
   {
     id: 'french-fries',
+    slug: 'french-fries',
     name: 'French Fries',
     category: 'Other',
     verdict: 'caution',
@@ -1361,6 +1494,7 @@ export const FOODS = [
   },
   {
     id: 'potato-chips',
+    slug: 'potato-chips',
     name: 'Potato Chips',
     category: 'Other',
     verdict: 'caution',

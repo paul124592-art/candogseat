@@ -1,5 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { FOODS, CATEGORIES } from './data/foods.js'
+
+const SITE_URL = 'https://paul124592-art-cando-lo4n.bolt.host'
+const HOME_TITLE = 'Can Dogs Eat It? — Check any food before you share'
+const HOME_DESCRIPTION =
+  'Can dogs eat chocolate, grapes, peanut butter, avocado? Check 134 foods before you share — safe, caution, or toxic, with plain-English reasons and what to do if your dog eats something bad. Free, no sign-up.'
 
 const VERDICT_STYLE = {
   safe: {
@@ -69,6 +74,53 @@ const OTHER_APPS = [
   },
 ]
 
+// ---- Minimal client-side routing (no dependency) ----
+// Bolt serves index.html for unknown paths (SPA fallback), so a direct visit
+// to /food/<slug> loads the app and this router renders the food page.
+
+function navigate(path) {
+  window.history.pushState({}, '', path)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
+function usePathname() {
+  const [pathname, setPathname] = useState(() => window.location.pathname)
+  useEffect(() => {
+    const onPop = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+  return pathname
+}
+
+function normalizePath(path) {
+  if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1)
+  return path
+}
+
+function setPageMeta({ title, description, canonical }) {
+  document.title = title
+  const desc = document.querySelector('meta[name="description"]')
+  if (desc) desc.setAttribute('content', description)
+  const canon = document.querySelector('link[rel="canonical"]')
+  if (canon) canon.setAttribute('href', canonical)
+  const ogTitle = document.querySelector('meta[property="og:title"]')
+  if (ogTitle) ogTitle.setAttribute('content', title)
+  const ogDesc = document.querySelector('meta[property="og:description"]')
+  if (ogDesc) ogDesc.setAttribute('content', description)
+  const ogUrl = document.querySelector('meta[property="og:url"]')
+  if (ogUrl) ogUrl.setAttribute('content', canonical)
+  const twTitle = document.querySelector('meta[name="twitter:title"]')
+  if (twTitle) twTitle.setAttribute('content', title)
+  const twDesc = document.querySelector('meta[name="twitter:description"]')
+  if (twDesc) twDesc.setAttribute('content', description)
+}
+
+function goHome(e) {
+  e.preventDefault()
+  navigate('/')
+}
+
 function VerdictBadge({ verdict, size = 'md' }) {
   const v = VERDICT_STYLE[verdict]
   const cls =
@@ -85,11 +137,61 @@ function VerdictBadge({ verdict, size = 'md' }) {
   )
 }
 
-export default function App() {
+function FoodCard({ food }) {
+  return (
+    <a
+      href={`/food/${food.slug}`}
+      onClick={(e) => {
+        e.preventDefault()
+        navigate(`/food/${food.slug}`)
+      }}
+      className={`block rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${VERDICT_STYLE[food.verdict].cardBorder}`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-display text-lg font-semibold leading-snug text-stone-800">
+          {food.name}
+        </h3>
+        <VerdictBadge verdict={food.verdict} />
+      </div>
+      <p className="mt-1 text-sm text-stone-500">{food.category}</p>
+      <p className="mt-2 text-sm leading-relaxed text-stone-600">{food.short}</p>
+      <p className="mt-3 text-sm font-bold text-leaf-600">See the full answer →</p>
+    </a>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-stone-200 bg-white">
+      <div className="mx-auto max-w-5xl px-4 py-8 text-center">
+        <p className="text-sm leading-relaxed text-stone-600">
+          General guidance only — not a substitute for vet advice. If your dog eats something
+          toxic, contact your vet immediately.
+        </p>
+        <p className="mt-2 text-sm font-bold text-stone-700">
+          US poison help: ASPCA Animal Poison Control (888) 426-4435 — available 24/7.
+        </p>
+        <p className="mt-2 text-xs text-stone-400">
+          CanDogsEat · Verdicts based on published guidance from the ASPCA and the American
+          Kennel Club.
+        </p>
+      </div>
+    </footer>
+  )
+}
+
+function HomePage() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
-  const [selected, setSelected] = useState(null)
   const [openFaq, setOpenFaq] = useState(null)
+
+  useEffect(() => {
+    setPageMeta({
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      canonical: `${SITE_URL}/`,
+    })
+  }, [])
 
   const counts = useMemo(() => {
     const c = { All: FOODS.length }
@@ -195,22 +297,7 @@ export default function App() {
         ) : (
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((food) => (
-              <button
-                key={food.id}
-                type="button"
-                onClick={() => setSelected(food)}
-                className={`rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${VERDICT_STYLE[food.verdict].cardBorder}`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-lg font-semibold leading-snug text-stone-800">
-                    {food.name}
-                  </h3>
-                  <VerdictBadge verdict={food.verdict} />
-                </div>
-                <p className="mt-1 text-sm text-stone-500">{food.category}</p>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">{food.short}</p>
-                <p className="mt-3 text-sm font-bold text-leaf-600">Tap for details →</p>
-              </button>
+              <FoodCard key={food.slug} food={food} />
             ))}
           </div>
         )}
@@ -269,68 +356,172 @@ export default function App() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-stone-200 bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-8 text-center">
-          <p className="text-sm leading-relaxed text-stone-600">
-            General guidance only — not a substitute for vet advice. If your dog eats something
-            toxic, contact your vet immediately.
-          </p>
-          <p className="mt-2 text-sm font-bold text-stone-700">
-            US poison help: ASPCA Animal Poison Control (888) 426-4435 — available 24/7.
-          </p>
-          <p className="mt-2 text-xs text-stone-400">
-            CanDogsEat · Verdicts based on published guidance from the ASPCA and the American
-            Kennel Club.
-          </p>
-        </div>
-      </footer>
-
-      {/* Detail modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="font-display text-2xl font-semibold text-stone-800">
-                  {selected.name}
-                </h2>
-                <p className="mt-0.5 text-sm font-semibold text-stone-500">{selected.category}</p>
-              </div>
-              <VerdictBadge verdict={selected.verdict} size="lg" />
-            </div>
-            <p className="mt-4 text-base font-bold text-stone-800">{selected.short}</p>
-            <p className="mt-3 text-sm leading-relaxed text-stone-600">{selected.why}</p>
-            {selected.action && (
-              <div
-                className={`mt-4 rounded-xl border p-4 ${
-                  selected.verdict === 'toxic'
-                    ? 'border-red-200 bg-red-50'
-                    : 'border-amber-200 bg-amber-50'
-                }`}
-              >
-                <p className="text-sm font-bold text-stone-800">
-                  {selected.verdict === 'toxic' ? 'What to do' : 'Be careful'}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-stone-700">{selected.action}</p>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              className="mt-6 w-full rounded-xl bg-leaf-500 px-4 py-3 font-bold text-white hover:bg-leaf-600"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
+      <Footer />
     </div>
   )
+}
+
+function FoodPage({ food }) {
+  useEffect(() => {
+    setPageMeta({
+      title: `Can Dogs Eat ${food.name}? — CanDogsEat`,
+      description: `Can dogs eat ${food.name.toLowerCase()}? ${food.short}`,
+      canonical: `${SITE_URL}/food/${food.slug}`,
+    })
+  }, [food])
+
+  const related = useMemo(() => {
+    const picked = []
+    const pickedSlugs = new Set([food.slug])
+    const takeFrom = (list) => {
+      for (const f of list) {
+        if (picked.length >= 4) return
+        if (!pickedSlugs.has(f.slug)) {
+          pickedSlugs.add(f.slug)
+          picked.push(f)
+        }
+      }
+    }
+    // Same category first, then same verdict, then anything else.
+    takeFrom(FOODS.filter((f) => f.category === food.category))
+    takeFrom(FOODS.filter((f) => f.verdict === food.verdict))
+    takeFrom(FOODS)
+    return picked
+  }, [food])
+
+  return (
+    <div className="min-h-screen">
+      {/* Header */}
+      <header className="bg-leaf-500 text-white">
+        <div className="mx-auto max-w-5xl px-4 py-6">
+          <a
+            href="/"
+            onClick={goHome}
+            className="font-display text-2xl font-semibold tracking-tight"
+          >
+            CanDogsEat
+          </a>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-4 pb-16">
+        <a
+          href="/"
+          onClick={goHome}
+          className="mt-6 inline-block text-sm font-bold text-leaf-600"
+        >
+          ← Back to the checker
+        </a>
+
+        <article className="mt-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h1 className="font-display text-3xl font-semibold leading-tight text-stone-800">
+                Can dogs eat {food.name.toLowerCase()}?
+              </h1>
+              <p className="mt-1 text-sm font-semibold text-stone-500">{food.category}</p>
+            </div>
+            <VerdictBadge verdict={food.verdict} size="lg" />
+          </div>
+          <p className="mt-5 text-lg font-bold leading-relaxed text-stone-800">{food.short}</p>
+          <p className="mt-3 text-base leading-relaxed text-stone-600">{food.why}</p>
+          {food.action && (
+            <div
+              className={`mt-5 rounded-xl border p-4 ${
+                food.verdict === 'toxic'
+                  ? 'border-red-200 bg-red-50'
+                  : 'border-amber-200 bg-amber-50'
+              }`}
+            >
+              <p className="text-sm font-bold text-stone-800">
+                {food.verdict === 'toxic' ? 'What to do' : 'Be careful'}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-stone-700">{food.action}</p>
+            </div>
+          )}
+        </article>
+
+        {/* Related foods */}
+        <section className="mt-10">
+          <h2 className="font-display text-2xl font-semibold text-stone-800">Related foods</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {related.map((f) => (
+              <FoodCard key={f.slug} food={f} />
+            ))}
+          </div>
+        </section>
+
+        <p className="mt-10 text-center">
+          <a href="/" onClick={goHome} className="font-bold text-leaf-600">
+            ← Check another food
+          </a>
+        </p>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+
+function NotFoundPage() {
+  useEffect(() => {
+    setPageMeta({
+      title: 'Food not found — CanDogsEat',
+      description: HOME_DESCRIPTION,
+      canonical: `${SITE_URL}/`,
+    })
+  }, [])
+
+  return (
+    <div className="min-h-screen">
+      <header className="bg-leaf-500 text-white">
+        <div className="mx-auto max-w-5xl px-4 py-6">
+          <a
+            href="/"
+            onClick={goHome}
+            className="font-display text-2xl font-semibold tracking-tight"
+          >
+            CanDogsEat
+          </a>
+        </div>
+      </header>
+      <main className="mx-auto max-w-3xl px-4 pb-16">
+        <div className="mt-10 rounded-2xl bg-white p-8 text-center shadow-sm">
+          <p className="text-xl font-bold text-stone-700">
+            We haven&apos;t checked that food yet.
+          </p>
+          <p className="mt-2 text-stone-500">
+            Try searching the checker for it, or browse a category. When in doubt about a food,
+            do not feed it — ask your vet first.
+          </p>
+          <a
+            href="/"
+            onClick={goHome}
+            className="mt-6 inline-block rounded-xl bg-leaf-500 px-5 py-3 font-bold text-white hover:bg-leaf-600"
+          >
+            ← Back to the checker
+          </a>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+export default function App() {
+  const rawPath = usePathname()
+  const pathname = normalizePath(rawPath)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  if (pathname.startsWith('/food/')) {
+    const slug = pathname.slice('/food/'.length)
+    const food = FOODS.find((f) => f.slug === slug)
+    if (!food) return <NotFoundPage />
+    return <FoodPage key={food.slug} food={food} />
+  }
+
+  return <HomePage />
 }
